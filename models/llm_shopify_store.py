@@ -76,15 +76,15 @@ class LlmShopifyStore(models.Model):
                 'store_id': self.id,
                 'setting': 	'{"ChatGPT": true, "Claude": true, "Gemini": true, "Perplexity": true, "DeepSeek": true}'
             })
-        content_setting = self.env['tp.pixel.setting'].sudo().search([('store_id', '=', self.id)], limit=1)
+        content_setting = self.env['llm.content.setting'].sudo().search([('store_id', '=', self.id)], limit=1)
         if not content_setting:
             content_setting.create({
                 'store_id': self.id,
                 'setting': '{"products": {"status": true, "applyTo": "allProduct", "applyObject": []}, "collections": {"status": false, "applyTo": "allCollection", "applyObject": []}, "blogs": {"status": false, "applyTo": "exceptSelectedBlog", "applyObject": []}, "allPages": false}'
             })
 
-        content = makeLlmsTxtContent(json.loads(content_setting.setting))
-        llms_txt = self.env['tp.llms.txt'].sudo().search([('store_id', '=', self.id)], limit=1)
+        content = makeLlmsTxtContent(self, json.loads(content_setting.setting))
+        llms_txt = self.env['llm.llms.txt'].sudo().search([('store_id', '=', self.id)], limit=1)
         if not llms_txt:
             llms_txt.create({
                 'store_id':self.id,

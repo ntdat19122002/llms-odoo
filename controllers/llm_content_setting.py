@@ -48,15 +48,15 @@ class LlmContentSetting(http.Controller):
                     'setting': json.dumps(kw['setting'])
                 })
 
-            content = makeLlmsTxtContent(kw['setting'])
-            llms_txt = self.env['tp.llms.txt'].sudo().search([('store_id', '=', self.id)], limit=1)
+            content = makeLlmsTxtContent(store, kw['setting'])
+            llms_txt = request.env['llm.llms.txt'].sudo().search([('store_id', '=', store.id)], limit=1)
             if not llms_txt:
-                llms_txt.create({
-                    'store_id': self.id,
+                request.env['llm.llms.txt'].sudo().create({
+                    'store_id': store.id,
                     'content': content
                 })
             else:
-                llms_txt.write({
+                llms_txt.sudo().write({
                     'content': content
                 })
 

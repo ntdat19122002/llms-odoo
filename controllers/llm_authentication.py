@@ -9,7 +9,7 @@ from ..services.Auth.auth import verify_request
 
 _logger = logging.getLogger(__name__)
 
-SCOPES = ['read_themes','write_pixels', 'read_customer_events']
+SCOPES = ['read_products', 'read_content']
 
 
 class NestMetaPixelAuthentication(http.Controller):
