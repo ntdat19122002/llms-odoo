@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <record model="ir.actions.act_window" id="llm_shopify_store_action_window">
+            <field name="name">TP Shopify Store</field>
+            <field name="res_model">llm.shopify.store</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="llm_llms_txt_action_window">
+            <field name="name">TP Pixel</field>
+            <field name="res_model">llm.llms.txt</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="llm_content_setting_action_window">
+            <field name="name">TP Shopify Store</field>
+            <field name="res_model">llm.content.setting</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="llm_ai_models_action_window">
+            <field name="name">TP Meta Account</field>
+            <field name="res_model">llm.ai.models</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

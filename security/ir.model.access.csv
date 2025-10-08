@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_llm_shopify_store,llm_shopify_store,model_llm_shopify_store,base.group_system,1,1,1,1
+access_llm_ai_models,llm_ai_models,model_llm_ai_models,base.group_system,1,1,1,1
+access_llm_content_setting,llm_content_setting,model_llm_content_setting,base.group_system,1,1,1,1
+access_llm_llms_txt,llm_llms_txt,model_llm_llms_txt,base.group_system,1,1,1,1

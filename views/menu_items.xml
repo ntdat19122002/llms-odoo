@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+        <menuitem name="Llms TXT" id="llms_txt_menu_root"/>
+
+        <menuitem name="Shopify Store"
+                  id="llms_txt_menu_shopify_store"
+                  parent="llms_txt_menu_root"
+                  action="llm_shopify_store_action_window"
+        />
+
+        <menuitem name="Content setting"
+                  id="llms_txt_menu_content_setting"
+                  parent="llms_txt_menu_root"
+                  action="llm_content_setting_action_window"
+        />
+
+        <menuitem name="Ai models"
+                  id="llms_txt_menu_ai_models"
+                  parent="llms_txt_menu_root"
+                  action="llm_ai_models_action_window"
+        />
+
+        <menuitem name="Llms txt"
+                  id="llms_txt_menu_llmx_txt"
+                  parent="llms_txt_menu_root"
+                  action="llm_llms_txt_action_window"
+        />
+    </data>
+</odoo>

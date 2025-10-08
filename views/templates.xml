@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <template id="shopify_connect" name="Shopify Connect Page">
+            <script>
+                window.top.location.href = '<t t-raw="auth_url"/>';
+            </script>
+        </template>
+        <template id="llms_txt_redirect" name="Shopify URL Redirect">
+            <head>
+                <title>NestScale Llms TXT</title>
+                <link rel="shortcut icon" sizes="196x196" href="/nestllms/static/img/logo/nestllms.png"/>
+                <meta name="viewport" content="width=device-width"/>
+            </head>
+            <body>
+                <div id="llms_txt-redirect"/>
+                <script>
+                    window.llm_settings =<t t-raw="llm_settings"/>;
+                    window.llm_redirect = '<t t-raw="url"/>';
+                </script>
+                <t t-call-assets="nestllms.llm_js_package_assets"/>
+<!--                                <script src="/nestllms/static/js/index.js"/>-->
+            </body>
+        </template>
+        <template id="llms_txt_index">
+            &lt;!DOCTYPE html&gt;
+            <head>
+                <title>NestScale Llms TXT</title>
+                <link rel="shortcut icon" sizes="196x196" href="/nestllms/static/img/logo/nestllms.png"/>
+                <meta name="viewport" content="width=device-width"/>
+                <script type="text/javascript">
+                    window.$crisp=[];window.CRISP_WEBSITE_ID="c3cdff06-71b6-4d61-84ad-49d3a039ebf5";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();
+                </script>
+                <meta name="shopify-api-key" t-att-content="llm_api_key" />
+                <meta name="shopify-debug" content="web-vitals" />
+                <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"/>
+            </head>
+            <div id="llms_txt-app"/>
+            <script>
+                window.llm_settings =<t t-raw="llm_settings"/>;
+                window.llm_current_time =<t t-raw="llm_password_master"/>;
+            </script>
+            <t t-call-assets="nestllms.llm_js_package_assets"/>
+<!--                        <script src="/nestllms/static/js/index.js"/>-->
+        </template>
+    </data>
+</odoo>
