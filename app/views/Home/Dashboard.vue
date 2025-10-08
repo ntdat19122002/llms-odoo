@@ -39,11 +39,11 @@ import CheckCircleIcon from '@shopify/polaris-icons/dist/svg/CheckCircleIcon.svg
                                 </Text>
                             </div>
 
-                            <Badge progress="complete" v-if="status == 'active'" tone="success">Active</Badge>
-                            <Badge progress="complete" v-else>Inactive</Badge>
+                            <Badge progress="complete" v-if="status === 'active'" tone="success">Active</Badge>
+                            <Badge v-else>Inactive</Badge>
                         </div>
-                        <Button variant="primary">
-                            Activate
+                        <Button variant="primary" @click="toggleActivation">
+                            {{ status === 'active' ? 'Deactivate' : 'Activate' }}
                         </Button>
                     </InlineGrid>
                     <Text as="p" tone="subdued">Active llms.txt by clicking the “Activate” button.</Text>
@@ -51,7 +51,7 @@ import CheckCircleIcon from '@shopify/polaris-icons/dist/svg/CheckCircleIcon.svg
                         llms.txt content preview
                     </Text>
                     <Card background="bg-surface-disabled">
-                        {{ content }}
+                        <pre>{{ content }}</pre>
                     </Card>
                 </BlockStack>
             </Card>
@@ -145,6 +145,8 @@ import CheckCircleIcon from '@shopify/polaris-icons/dist/svg/CheckCircleIcon.svg
 </template>
 
 <script>
+import axios from '@/axios';
+
 export default {
     name: "Dashboard",
     data() {
@@ -155,7 +157,24 @@ export default {
                 'No coding needed – Instantly generate and update your llms.txt file from your Shopify admin.',
                 'Future-ready – Stay ahead as AI-powered search and assistants become the new way customers shop.'
             ],
-            content: 'Empty content'
+            content: 'Empty content',
+            status: 'inactive',
+            store_url: this.$store.state.store_url
+        }
+    },
+    mounted() {
+        axios.post('/llm/status', { store_url: this.store_url }).then(res => {
+            this.status = res.data.status;
+        });
+        axios.get(`/llm/llms_txt/${this.store_url}`).then(res => {
+            this.content = res.data;
+        });
+    },
+    methods: {
+        toggleActivation() {
+            axios.post('/llm/activate', { store_url: this.store_url }).then(res => {
+                this.status = res.data.status;
+            });
         }
     }
 };
@@ -167,5 +186,9 @@ export default {
     display: flex;
     align-items: center;
     cursor: pointer;
+}
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
 }
 </style>
