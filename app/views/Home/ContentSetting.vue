@@ -119,9 +119,9 @@ export default {
         };
     },
     mounted() {
-        axios.get('/settings').then(response => {
-            this.content = response.setting.content;
-            this.initialContent = JSON.parse(JSON.stringify(response.setting.content));
+        axios.post('/llm/content_setting').then(response => {
+            this.content = response.setting;
+            this.initialContent = JSON.parse(JSON.stringify(response.setting));
         });
     },
     methods: {
@@ -131,7 +131,12 @@ export default {
             this.$store.state.page='Dashboard';
         },
         save() {
-            axios.post('/settings', { content: this.content }).then(() => {
+            axios.post('/llm/content_setting/update', {
+                params:{
+                    setting: this.content
+                }
+            }
+            ).then(() => {
                 this.initialContent = JSON.parse(JSON.stringify(this.content));
                 const saveBar = document.getElementById('save-bar');
                 saveBar?.hide();

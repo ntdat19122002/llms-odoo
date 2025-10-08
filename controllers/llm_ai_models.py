@@ -1,0 +1,55 @@
+import json
+from odoo import http
+import logging
+import traceback
+
+from odoo.http import request
+from ..services.Auth.auth import verify_request
+from ..services.Store.ShopifyStore import get_store_by_url
+
+_logger = logging.getLogger(__name__)
+
+class LlmAiModels(http.Controller):
+    @http.route('/llm/ai_models', type='json', auth='public')
+    def ai_models(self, **kw):
+        try:
+            verify_request()
+            store = get_store_by_url(kw['store_url'])
+            ai_models = request.env['llm.ai.models'].sudo().search([('store_id', '=', store.id)],limit=1)
+            if ai_models:
+                return {
+                    'setting': json.loads(ai_models.setting)
+                }
+            return {
+                'error': 'AI Models not found'
+            }
+        except Exception as e:
+            _logger.error(traceback.format_exc())
+        return {
+            'error': 'Something went error'
+        }
+
+    @http.route('/llm/ai_models/update', type='json', auth='public')
+    def ai_models_create(self,**kw):
+        try:
+            verify_request()
+            store = get_store_by_url(kw['store_url'])
+            ai_models = request.env['llm.ai.models'].sudo().search([('store_id', '=', store.id)], limit=1)
+
+            if not ai_models:
+                ai_models.sudo().create({
+                    'store_id': store.id,
+                    'setting': json.dumps(kw['AIModels'])
+                })
+            else:
+                ai_models.sudo().write({
+                    'setting': json.dumps(kw['AIModels'])
+                })
+
+            return {'message': 'AI models settings updated'}
+        except Exception as e:
+            _logger.error(traceback.format_exc())
+
+            return {
+                'error': 'Something went error'
+            }

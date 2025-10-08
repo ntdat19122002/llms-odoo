@@ -3,7 +3,12 @@
         <Card>
             <CardSection>
                 <FormLayout>
-                    <Checkbox v-for="(checked, modelName) in AIModels" :key="modelName" :label="modelName" v-model="AIModels[modelName]" />
+                    <Checkbox
+                        v-for="(checked, modelName) in AIModels"
+                        :key="modelName" :label="modelName"
+                        v-model="AIModels[modelName]"
+                        :checked="AIModels[modelName]"
+                    />
                 </FormLayout>
             </CardSection>
         </Card>
@@ -39,10 +44,10 @@ export default {
             },
         };
     },
-    mounted() {
-        axios.post('/ai_models').then(response => {
-            this.AIModels = response.setting.AIModels;
-            this.initialAIModels = JSON.parse(JSON.stringify(response.setting.AIModels));
+    async mounted() {
+        await axios.post('/llm/ai_models').then(response => {
+            this.AIModels = response.setting;
+            this.initialAIModels = JSON.parse(JSON.stringify(response.setting));
         });
     },
     methods: {
@@ -52,7 +57,11 @@ export default {
             this.$store.state.page='Dashboard';
         },
         save() {
-            axios.post('/ai_models/create', { AIModels: this.AIModels }).then(() => {
+            axios.post('/llm/ai_models/update', {
+                params:{
+                    AIModels: this.AIModels
+                }
+            }).then(() => {
                 this.initialAIModels = JSON.parse(JSON.stringify(this.AIModels));
                 const saveBar = document.getElementById('save-bar');
                 saveBar?.hide();

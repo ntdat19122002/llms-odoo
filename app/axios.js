@@ -43,12 +43,10 @@ axiosInApp.interceptors.request.use(function (config) {
 axiosInApp.interceptors.response.use(
     (response) => {
         let res = response.data.result
-        if (res.error) {
+        if (res?.error) {
             shopify.toast.show(res.error, {isError: true});
-        } else if (res.message) {
+        } else if (res?.message) {
             shopify.toast.show(res.message);
-        } else if (res.warning) {
-            shopify.toast.show(res.warning, {isError: true});
         }
         return res
     },

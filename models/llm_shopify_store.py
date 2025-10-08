@@ -6,6 +6,7 @@ import hashlib
 import json
 from odoo.http import request
 from ..services.Store.ShopifyStore import get_store_by_url
+from ..utils.Lllms.llms import makeLlmsTxtContent
 
 _logger = logging.getLogger(__name__)
 from odoo import fields, models
@@ -72,26 +73,26 @@ class LlmShopifyStore(models.Model):
         ai_models = self.env['llm.ai.models'].sudo().search([('store_id', '=', self.id)], limit=1)
         if not ai_models:
             ai_models.create({
-                'setting': json.dumps({
-
-                })
+                'store_id': self.id,
+                'setting': 	'{"ChatGPT": true, "Claude": true, "Gemini": true, "Perplexity": true, "DeepSeek": true}'
             })
         content_setting = self.env['tp.pixel.setting'].sudo().search([('store_id', '=', self.id)], limit=1)
-        if not ai_models:
-            ai_models.create({
-                'setting': json.dumps({
-
-                })
+        if not content_setting:
+            content_setting.create({
+                'store_id': self.id,
+                'setting': '{"products": {"status": true, "applyTo": "allProduct", "applyObject": []}, "collections": {"status": false, "applyTo": "allCollection", "applyObject": []}, "blogs": {"status": false, "applyTo": "exceptSelectedBlog", "applyObject": []}, "allPages": false}'
             })
-        content = makeLlmsTxtContent(content_setting.setting, content_setting.setting)
-        llms_txt = self.env['tp.pixel.setting'].sudo().search([('store_id', '=', self.id)], limit=1)
+
+        content = makeLlmsTxtContent(json.loads(content_setting.setting))
+        llms_txt = self.env['tp.llms.txt'].sudo().search([('store_id', '=', self.id)], limit=1)
         if not llms_txt:
-            content.create({
-                'content': json.dumps({})
+            llms_txt.create({
+                'store_id':self.id,
+                'content': content
             })
         else:
-            content.write({
-                'content': json.dumps({})
+            llms_txt.write({
+                'content': content
             })
 
 

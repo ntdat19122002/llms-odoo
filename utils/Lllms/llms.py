@@ -1,2 +1,2 @@
-def makeLlmsTxtContent():
+def makeLlmsTxtContent(content_setting):
     return "ok"
